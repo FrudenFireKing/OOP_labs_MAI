@@ -1,12 +1,19 @@
 cmake_minimum_required(VERSION 3.10)
-project(lab_1)
+project(Task_1)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 
 # Добавление опций компиляции
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Werror=maybe-uninitialized")
+if(MSVC)
+    # Флаги для Visual Studio
+    add_compile_options(/W4)  # /W4 - высокий уровень предупреждений, /WX - трактовать предупреждения как ошибки
+else()
+    # Флаги для GCC/Clang
+    add_compile_options(-Wall -Wextra -Werror -Werror=maybe-uninitialized)
+endif()
+
 
 # Установка Google Test
 include(FetchContent)
@@ -29,7 +36,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME}_exe PRIVATE ${CMAKE_PROJECT_NAME}_li
 # Добавление тестов
 enable_testing()
 
-add_executable(tests test/tests01.cpp)
+add_executable(tests test/tests.cpp)
 target_link_libraries(tests ${CMAKE_PROJECT_NAME}_lib gtest_main)
 
 # Добавление тестов в тестовый набор
